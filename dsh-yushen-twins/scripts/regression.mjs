@@ -4986,6 +4986,44 @@ ok('自我记忆：我做过 / 学到 / 有印象的瞬间', () => {
   return '写入 / 软边界 / 过滤 / 注入块'
 })
 
+// 2026-11-28：时间检索第一步——事件可带发生时间；检索有统一入口；yushen_memory 可传 time。
+ok('时间检索：occurredAt / 统一入口 / time 参数 / 按日子过滤', () => {
+  has('memory-core/store.mjs', 'occurredAt')
+  has('lib/recall-unified.js', 'export function recallUnified')
+  has('lib/recall-unified.js', 'parseTimeRange')
+  has('dayu/index.js', "args?.time")
+  runTestScript('scripts/test-recall-unified.mjs')
+  runTestScript('scripts/test-time-recall.mjs')
+  return '发生时间字段 / find 优先 / recallNow 兜底 / 前天只出前天'
+})
+
+// 2026-11-28：Phase 2 第一步——事件带来源（owner/assistant）；important 超 200 自动降最旧。
+ok('来源与上限：origin / important 自动降档', () => {
+  has('memory-core/store.mjs', 'origin')
+  has('dayu/index.js', "origin: 'owner'")
+  has('dayu/index.js', "origin: 'assistant'")
+  runTestScript('scripts/test-source-origin.mjs')
+  return '来源落盘 / 只降 tier 不删正文'
+})
+
+// 2026-11-28：Phase 3 候选记忆——只候选，她确认才进，不自动写卡片/自我记忆。
+ok('候选记忆：只候选，不替她签名', () => {
+  has('lib/memory-candidates.js', 'export function addCandidate')
+  has('lib/memory-candidates.js', 'export function extractCandidates')
+  has('dayu/m1.js', "name: 'yushen_candidates'")
+  has('scripts/extract-candidates.mjs', 'extractCandidates')
+  has('scripts/maintenance.mjs', 'extract-candidates.mjs')
+  runTestScript('scripts/test-memory-candidates.mjs')
+  return '抽取只挑有落点 / 去重 / accept-reject 只改状态'
+})
+
+// 2026-11-28：Phase 5 日维护接日摘要（纯规则，不调模型）。
+ok('日维护：日摘要自动补昨天/今天', () => {
+  has('scripts/build-summaries.mjs', 'writeSummary')
+  has('scripts/maintenance.mjs', 'build-summaries.mjs')
+  return '维护链里有摘要；失败不阻塞'
+})
+
 // 2026-11-24：核心通用化——lib 只留薄壳，真身在 memory-core/generic（独立包以后直接用同一份）。
 ok('记忆核心通用化：lib 薄壳，真身在 memory-core/generic', () => {
   has('memory-core/generic/definitions.js', 'export function buildDefinitionsBlock')

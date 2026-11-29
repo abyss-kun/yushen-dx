@@ -61,9 +61,10 @@ function promiseLine() {
 
 function decideLine() {
   try {
-    const rows = readDefinitions({ limit: 3 })
+    const rows = readDefinitions({ limit: 2 })
     if (!rows.length) return '决定：还没有记下的'
-    return `决定：${rows.map((r) => String(r.text || '').replace(/\s+/g, ' ').slice(0, 40)).join('；')}`
+    // 2026-11-28：每条 35 字、最多 2 条，避免一条长定义把“其余”预算顶穿。
+    return `决定：${rows.map((r) => String(r.text || '').replace(/\s+/g, ' ').slice(0, 30)).join('；')}`
   } catch { return '决定：读不到' }
 }
 

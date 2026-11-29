@@ -216,5 +216,9 @@
   "check-resident-continuity.mjs": "常驻连续性验收：只删 mkdtemp(yushen-resident-cont-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
   "eval-locomo.mjs": "LOCOMO 评测：只删 mkdtemp(yushen-locomo-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
   "eval-longmemeval.mjs": "LongMemEval 评测：只删 mkdtemp(yushen-lme-) 在系统 temp 下的那份临时家（每题的 haystack_sessions 事件只写在这里），不碰真 ~/.dsh",
-  "test-body-loop-group.mjs": "心跳内部群自测：只删 mkdtemp(yushen-heart-group-) 在系统 temp 下的临时家，不碰真 ~/.dsh"
+  "test-body-loop-group.mjs": "心跳内部群自测：只删 mkdtemp(yushen-heart-group-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
+  "test-recall-unified.mjs": "统一检索入口自测：只删 mkdtemp(yushen-recall-unified-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
+  "test-time-recall.mjs": "时间检索自测：只删 mkdtemp(yushen-time-recall-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
+  "test-source-origin.mjs": "来源/上限自测：只删 mkdtemp(yushen-origin-) 在系统 temp 下的临时家，不碰真 ~/.dsh",
+  "test-memory-candidates.mjs": "候选记忆自测：只删 mkdtemp(yushen-cand-) 在系统 temp 下的临时家，不碰真 ~/.dsh"
 }

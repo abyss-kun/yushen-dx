@@ -173,7 +173,8 @@ export function recallNow(text, { limit = 3, role = '', home = '', includeExpire
       if (expired && !includeExpired) continue
       hits.push({
         kind: '记忆', role: r, at: ev.at, text: snippetAround(ev.text, kws), s,
-        id: ev.id, times: Number(ev.recallCount || 0),
+        id: ev.id, times: Number(ev.recallCount || 0), origin: String(ev.origin || ''),
+        ...(ev.occurredAt ? { occurredAt: ev.occurredAt } : {}),
         ...(expired ? { expired: true, validUntil: ev.validUntil } : {}),
       })
     }

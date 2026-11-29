@@ -394,7 +394,7 @@ export function buildSceneSegments(role = 'dayu', scene = 'desk', { task = '', u
   // 放在规矩块之外（否则会被算进规矩块，量尺会报超上限）。
   part('现在', () => buildNowPage(role, { task, sessionId }))
   // 2026-11-24：我最近记得的自己（做过/学到/有印象的瞬间）——我自己的话，不是事实。
-  part('我最近记得的自己', () => selfMemoryBlock(role))
+  part('我最近记得的自己', () => selfMemoryBlock(role, { maxChars: 200 }))
   // 2026-11-21 老板：图书馆的定义说过不止一次——定义类要摆到眼前，聊到相关话题时出现，最多 5 条。
   part('长期决定', () => buildDefinitionsBlock(task))
   part('最近记得的', () => {

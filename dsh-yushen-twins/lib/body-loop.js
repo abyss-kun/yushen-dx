@@ -306,4 +306,43 @@ export async function bodyTick(role, { now = Date.now(), pulseCheck = null } = {
   if (rep.notable.length) {
     try {
       fs.mkdirSync(path.dirname(bodyLog(id)), { recursive: true })
-      fs.appendFileSync(bodyLog(id), `${JSON.stringify
+      fs.appendFileSync(bodyLog(id), `${JSON.stringify({ at: rep.at, notable: rep.notable })}\n`, 'utf8')
+    } catch { /* 记不上就算了 */ }
+  }
+  return rep
+}
+
+/** 身体现在什么状态（她醒来看一眼，或老板查）。 */
+export function bodyStatus(role, { now = Date.now() } = {}) {
+  const id = String(role || '').trim()
+  const doc = readJson(bodyFile(id), null)
+  if (!doc) return { ok: true, role: id, alive: false, note: '身体循环还没跑过' }
+  const last = Date.parse(doc.lastTickAt || '')
+  const gapMin = Number.isFinite(last) ? Math.round((now - last) / 60000) : null
+  return {
+    ok: true,
+    role: id,
+    // 2026-11-10（② 心跳日志）：判据从 10 分钟改成 40 分钟——跟实际节奏对齐。
+    // 心跳并进自省之后是 30 分钟一跳，旧阈值 10 分钟会让它一天里有三分之二时间显示「没心跳」（假警报）。
+    alive: gapMin !== null && gapMin <= 40,
+    lastTickAt: doc.lastTickAt,
+    gapMinutes: gapMin,
+    ticks: doc.ticks || 0,
+    todayTicks: doc.day === dayOf(now) ? doc.dayTicks : 0,
+    activeItems: doc.active || 0,
+    unreadQQ: doc.unreadQQ || 0,
+    pulse: doc.pulse || null,
+    lastReport: doc.lastReport || { did: [], notable: [] },
+    note: gapMin !== null && gapMin > 40 ? `身体循环 ${gapMin} 分钟没跳了（宿主停了？）` : '心跳正常',
+  }
+}
+
+/** 身体最近替他做过/记下的事（她醒来能看，不用猜）。 */
+export function bodyRecent(role, { limit = 10 } = {}) {
+  try {
+    return fs.readFileSync(bodyLog(role), 'utf8').trim().split(/\r?\n/).slice(-Math.max(1, limit))
+      .map((l) => { try { return JSON.parse(l) } catch { return null } }).filter(Boolean).reverse()
+  } catch { return [] }
+}
+
+export const BODY = Object.freeze({ HEARTBEAT_EVERY_MS, CHECK_ENDPOINT_EVERY_TICKS })
